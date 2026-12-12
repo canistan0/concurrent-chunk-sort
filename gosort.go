@@ -4,7 +4,10 @@
 package main
 
 import (
+	"fmt"
 	"math"
+	"strconv"
+	"strings"
 	"sync"
 )
 
@@ -146,7 +149,29 @@ func ConcurrentSort(nums []int) []int {
 
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
+
 func ParseNumbers(text string) ([]int, error) {
-	// TODO
-	return nil, nil
+	numbers := make([]int, 0)
+	lines := strings.Split(text, "\n")
+
+	for i, line := range lines {
+		// Remove spaces, tabs and carriage returns.
+		line = strings.TrimSpace(line)
+
+		// Ignore empty lines.
+		if line == "" {
+			continue
+		}
+
+		number, err := strconv.Atoi(line)
+		if err != nil {
+			return nil, fmt.Errorf(
+				"line %d: invalid integer %q", i+1, line,
+			)
+		}
+
+		numbers = append(numbers, number)
+	}
+
+	return numbers, nil
 }
