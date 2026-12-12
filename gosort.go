@@ -22,7 +22,8 @@ const (
 // SortChunk (in given.go); merging is your own code.
 
 // ChunkCount returns how many chunks n numbers are split into:
-// ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
+// ceil(sqrt(n)), but never fewer than 4.  (grade 4)
+
 func ChunkCount(n int) int {
 	// The assignment requires at least four chunks.
 	if n <= 16 {
@@ -56,7 +57,7 @@ func SplitChunks(nums []int, k int) [][]int {
 	return chunks
 }
 
-// MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
+// MergeTwo merges two sorted slices into one new sorted slice. (grade 6)
 
 func MergeTwo(a, b []int) []int {
 	result := make([]int, 0, len(a)+len(b))
@@ -81,7 +82,7 @@ func MergeTwo(a, b []int) []int {
 	return result
 }
 
-// MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
+// MergeAll merges any number of sorted chunks into one sorted slice. (grade 7)
 
 func MergeAll(chunks [][]int) []int {
 	if len(chunks) == 0 {
@@ -113,7 +114,7 @@ func MergeAll(chunks [][]int) []int {
 }
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
-// and returns only after all of them have finished.                   (grade 8)
+// and returns only after all of them have finished. (grade 8)
 
 func SortChunks(chunks [][]int, sortFn func([]int)) {
 	var wg sync.WaitGroup
@@ -133,7 +134,7 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
-// nums itself must not change.                                        (grade 9)
+// nums itself must not change. (grade 9)
 
 func ConcurrentSort(nums []int) []int {
 	// Copy the numbers so the original slice does not change.
